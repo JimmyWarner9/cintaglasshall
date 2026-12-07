@@ -1,4 +1,3 @@
-cd /workspace/landing-jimmy && cat > README.md <<'EOF'
 # Cinta Glass Hall: Laman Jemputan
 
 Laman jemputan majlis digital untuk Cinta Glass Hall. Satu fail HTML (`index.html`), tiada pemasangan, boleh dibuka terus di telefon.
@@ -34,6 +33,3 @@ Gambar dimasukkan terus dalam `index.html` sebagai data URI, jadi fail ini boleh
 
 - Folder `media/` dikecualikan melalui `.gitignore`.
 - Kesan kelopak bunga dimatikan secara automatik jika telefon menetapkan "kurangkan pergerakan".
-EOF
-git add -A && git commit -q -m "Tambah README" && git log --oneline | head -1 && git status --short
-8e01ca3 Tambah README
