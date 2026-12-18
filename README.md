@@ -1,39 +1,23 @@
-# Cinta Glass Hall: Laman Jemputan
+# Digital Studio Portfolio
 
-Laman jemputan majlis digital untuk Cinta Glass Hall. Satu fail HTML (`index.html`), tiada pemasangan, boleh dibuka terus di telefon.
+Responsive portfolio landing page for wedding and event digital packages, business websites, AI solutions and custom software engineering. The site is built as a single `index.html` with no front-end dependencies.
 
-## Kandungan laman
+## Site sections
 
-- **Hero** dengan tajuk majlis dan kiraan detik ke hari majlis
-- **Tentang** dengan ruang untuk perkenalan
-- **Butiran majlis**: tarikh, masa, tempat dan pakaian
-- **Karya Saya**: galeri gambar dan video, dipaparkan dalam satu baris yang boleh diluncur
-- **Lokasi**: peta Google Maps yang dibenamkan
-- **RSVP**: borang yang membuka WhatsApp dengan mesej yang sudah diisi
+- Service packages for weddings and events, landing pages, AI automation and custom software
+- A gallery of wedding and event work
+- Live project links for `intanglasshall.my` and `pakdindalca.my`
+- WhatsApp project inquiries
 
-## Cara tukar butiran
+## Updating the site
 
-Buka `index.html` dan cari objek `MAJLIS` di bahagian atas skrip:
-
-```js
-const MAJLIS = {
-  tajuk: "Cinta Glass Hall",
-  tarikh: "2027-03-14T20:00:00+08:00",   // format: YYYY-MM-DDTHH:MM:SS+08:00
-  tarikhPaparan: "Sabtu, 14 Mac 2027",
-  masa: "8.00 malam – 11.00 malam",
-  tempat: "Dewan Contoh, Jalan Contoh 1, Kuala Lumpur",
-  pakaian: "Smart casual",
-  peta: "https://maps.google.com/?q=Kuala+Lumpur"
-};
-```
-
-Gambar dimasukkan terus dalam `index.html` sebagai data URI, jadi fail ini boleh dikongsi sebagai satu fail sahaja.
+Update copy, project links and the embedded artwork directly in `index.html`. The WhatsApp inquiry links currently point to `+60 11-1145 2609`.
 
 ## Nota
 
-- Folder `media/` dikecualikan melalui `.gitignore`.
-- Kesan kelopak bunga dimatikan secara automatik jika telefon menetapkan "kurangkan pergerakan".
+- The artwork images are embedded in `index.html`.
+- Decorative motion is disabled for visitors who prefer reduced motion.
 
-## Deploy ke Vercel
+## Deployment
 
-Repositori ini boleh dideploy terus dengan Vercel. `/api/rsvp` menerima dan mengesahkan RSVP, dan boleh menghantar notifikasi opsyenal jika pembolehubah `RSVP_WEBHOOK_URL` ditetapkan.
+This repository deploys directly to Vercel.

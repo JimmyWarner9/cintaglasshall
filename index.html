@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jemputan rasmi ke majlis ini. Maklumat majlis, karya dan cara sahkan kehadiran." />
-  <title>Jemputan | Cinta Glass Hall</title>
+  <meta name="description" content="Wedding and event websites, landing pages, AI solutions and custom software engineering for businesses in Malaysia." />
+  <title>Digital Studio | Websites, Events & AI Software</title>
   <style>
     :root {
       --bg: #0f1420;
@@ -257,6 +257,11 @@
       border: 0; border-bottom: 1px solid var(--gold);
     }
     .work .body { min-height: 118px; }
+    .project-card a {
+      display: inline-flex; gap: 6px; align-items: center;
+      margin-top: 12px; color: var(--gold); font-weight: 600; text-decoration: none;
+    }
+    .project-card a:hover { color: var(--gold-2); }
     @media (min-width: 960px) {
       .works > .work { flex-basis: 260px; }
     }
@@ -266,105 +271,80 @@
 </head>
 <body>
 
-  <!-- ==================================================================
-       TUKAR DI SINI: semua butiran majlis ditulis sebagai contoh.
-       Ganti teks dan nilai di bawah, kemudian simpan semula fail ini.
-       ================================================================== -->
-  <script>
-    const MAJLIS = {
-      tajuk: "Cinta Glass Hall",           // contoh: "Majlis Perkahwinan" atau "Pelancaran Produk"
-      tarikh: "2027-03-14T20:00:00+08:00",         // format: YYYY-MM-DDTHH:MM:SS+08:00 (Malaysia)
-      tarikhPaparan: "Sabtu, 14 Mac 2027",
-      masa: "8.00 malam – 11.00 malam",
-      tempat: "Dewan Contoh, Jalan Contoh 1, Kuala Lumpur",
-      pakaian: "Smart casual",
-      peta: "https://maps.google.com/?q=Kuala+Lumpur"
-    };
-  </script>
-
   <header class="nav">
-    <a class="brand" href="#utama">Cinta Glass Hall</a>
+    <a class="brand" href="#home">Digital Studio</a>
     <nav class="nav-links">
-      <a href="#majlis">Majlis</a>
-      <a href="#karya">Karya</a>
-      <a href="#lokasi">Lokasi</a>
-      <a href="#rsvp" class="nav-rsvp">Sahkan Hadir</a>
+      <a href="#services">Services</a>
+      <a href="#work">Wedding work</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="nav-rsvp">Start a project</a>
     </nav>
   </header>
 
   <main>
     <!-- HERO -->
-    <section class="hero" id="utama">
-      <p class="eyebrow" id="hero-eyebrow">Jemputan Khas</p>
-      <h1 id="hero-tajuk">Cinta Glass Hall</h1>
-      <p class="lead">Anda dijemput untuk meraikan detik istimewa bersama kami. Sertai kami dan jadilah sebahagian daripada cerita ini.</p>
-
-      <div class="countdown" id="countdown" aria-live="polite">
-        <div><strong id="cd-hari">--</strong><span>Hari</span></div>
-        <div><strong id="cd-jam">--</strong><span>Jam</span></div>
-        <div><strong id="cd-minit">--</strong><span>Minit</span></div>
-        <div><strong id="cd-saat">--</strong><span>Saat</span></div>
-      </div>
-      <p class="countdown-note" id="cd-note"></p>
-
+    <section class="hero" id="home">
+      <p class="eyebrow">Wedding, events & digital solutions</p>
+      <h1>Digital experiences, <span>built around you.</span></h1>
+      <p class="lead">From wedding websites and event packages to business landing pages, AI solutions and custom software engineering — bring your idea and let’s build it.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#rsvp">Sahkan Kehadiran</a>
-        <a class="btn btn-ghost" href="#majlis">Maklumat Majlis</a>
+        <a class="btn btn-primary" href="#services">Explore services</a>
+        <a class="btn btn-ghost" href="https://wa.me/601111452609?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20digital%20project." target="_blank" rel="noopener noreferrer">Let’s talk</a>
       </div>
     </section>
 
-    <!-- TENTANG -->
-    <section id="tentang">
+    <section id="studio">
       <div class="wrap about">
         <div>
-          <p class="eyebrow">Tentang Saya</p>
-          <h3>Selamat datang</h3>
-          <p>Ini ruang untuk memperkenalkan diri anda: apa yang anda lakukan, cerita di sebalik majlis ini, dan mengapa ia penting. Tulis dalam beberapa ayat yang ringkas dan mesra.</p>
-          <p>Gantikan teks ini dengan perkenalan anda sendiri.</p>
+          <p class="eyebrow">A practical digital partner</p>
+          <h3>From first idea to a finished launch.</h3>
+          <p>I create thoughtful digital experiences for celebrations and businesses: polished design, reliable engineering and clear communication from start to finish.</p>
+          <p>Need a one-page launch, a wedding package or a custom AI-enabled tool? Tell me what you want to achieve and I’ll shape the right solution.</p>
         </div>
       </div>
     </section>
 
-    <!-- MAKLUMAT MAJLIS -->
-    <section id="majlis">
+    <section id="services">
       <div class="wrap">
         <div class="section-title">
-          <p class="eyebrow">Maklumat</p>
-          <h2>Butiran Majlis</h2>
-          <p>Simpan tarikh ini dalam kalendar anda.</p>
+          <p class="eyebrow">What I can build</p>
+          <h2>Services & digital packages</h2>
+          <p>Flexible options for weddings, events, creators and growing businesses.</p>
         </div>
         <div class="info-grid">
           <div class="card">
-            <p class="label">Tarikh</p>
-            <h3 id="info-tarikh"></h3>
-            <p>Sila tiba 15 minit lebih awal.</p>
+            <p class="label">Weddings & events</p>
+            <h3>Digital event packages</h3>
+            <p>Beautiful invitation websites with event details, photo galleries, venue maps, RSVP and WhatsApp sharing.</p>
           </div>
           <div class="card">
-            <p class="label">Masa</p>
-            <h3 id="info-masa"></h3>
-            <p>Ketibaan tetamu dan ruang santai.</p>
+            <p class="label">For businesses</p>
+            <h3>Landing pages & websites</h3>
+            <p>Responsive, fast-loading pages that present your services clearly and help customers take the next step.</p>
           </div>
           <div class="card">
-            <p class="label">Tempat</p>
-            <h3 id="info-tempat"></h3>
-            <p>Parkir tersedia di kawasan berhampiran.</p>
+            <p class="label">AI & automation</p>
+            <h3>Smarter workflows</h3>
+            <p>AI features, chat assistants and practical automations that connect with the tools you already use.</p>
           </div>
           <div class="card">
-            <p class="label">Pakaian</p>
-            <h3 id="info-pakaian"></h3>
-            <p>Pilihan pakaian untuk suasana majlis.</p>
+            <p class="label">Software engineering</p>
+            <h3>Custom web applications</h3>
+            <p>Purpose-built websites, dashboards, APIs and software prototypes, designed around your requirements.</p>
           </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://wa.me/601111452609?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener noreferrer">Ask about a package</a>
         </div>
       </div>
     </section>
 
-    <!-- KARYA SAYA (ruang untuk kerja anda) -->
-    <section id="karya">
+    <section id="work">
       <div class="wrap">
         <div class="section-title">
-          <p class="eyebrow">Portfolio</p>
-          <h2>Karya Saya</h2>
-          <p>Pilihan projek dan hasil kerja terbaik.</p>
+          <p class="eyebrow">Wedding & event portfolio</p>
+          <h2>Event styling & celebration details</h2>
+          <p>A look at the wedding and event work behind the digital packages.</p>
         </div>
         <div class="works">
           <article class="work">
@@ -384,98 +364,54 @@
             <div class="body"><h3>Pelamin Lengkung Bunga</h3><p>Lengkung bunga hijau dan merah dengan tirai putih.</p></div>
           </article>
         </div>
-        <p class="works-note">Tukar gambar, tajuk dan penerangan mengikut karya anda.</p>
+        <p class="works-note">Event styling and decor featured in wedding and event packages.</p>
       </div>
     </section>
 
-    <!-- LOKASI -->
-    <section id="lokasi">
+    <section id="projects">
       <div class="wrap">
         <div class="section-title">
-          <p class="eyebrow">Lokasi</p>
-          <h2>Cara ke Sana</h2>
+          <p class="eyebrow">Selected websites</p>
+          <h2>Live projects</h2>
+          <p>Explore these websites and imagine what we could create for your business.</p>
         </div>
-        <div class="map-frame">
-          <iframe id="peta-iframe" title="Peta lokasi majlis" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <p id="lok-tempat" class="map-caption"></p>
-        <div class="btn-row" style="margin-top:0">
-          <a class="btn btn-ghost" id="btn-peta" href="#" target="_blank" rel="noopener">Buka di Google Maps</a>
+        <div class="info-grid">
+          <article class="card project-card">
+            <p class="label">Website project</p>
+            <h3>Intan Glass Hall</h3>
+            <p>A digital home for a wedding and event venue.</p>
+            <a href="https://intanglasshall.my" target="_blank" rel="noopener noreferrer">Visit intanglasshall.my <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="card project-card">
+            <p class="label">Website project</p>
+            <h3>Pak Din Dalca</h3>
+            <p>A business website built to introduce its brand and offerings.</p>
+            <a href="https://pakdindalca.my" target="_blank" rel="noopener noreferrer">Visit pakdindalca.my <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- RSVP -->
-    <section id="rsvp" class="rsvp">
+    <section id="contact" class="rsvp">
       <div class="wrap">
         <div class="section-title">
-          <p class="eyebrow">RSVP</p>
-          <h2>Sahkan Kehadiran</h2>
-          <p>Isi borang ringkas di bawah. Mesej akan dibuka di WhatsApp anda untuk dihantar.</p>
+          <p class="eyebrow">Have a project in mind?</p>
+          <h2>Let’s build something useful.</h2>
+          <p>Tell me what you need — a wedding page, landing page, AI feature or custom software. We’ll discuss the right package and next steps on WhatsApp.</p>
         </div>
-        <form id="rsvp-form">
-          <label>Nama penuh
-            <input type="text" name="nama" placeholder="Contoh: Ahmad Ali" required />
-          </label>
-          <label>Nombor WhatsApp
-            <input type="tel" name="telefon" placeholder="Contoh: 012-345 6789" required />
-          </label>
-          <label>Bilangan hadir (termasuk anda)
-            <select name="bilangan">
-              <option>1 orang</option>
-              <option>2 orang</option>
-              <option>3 orang</option>
-              <option>4 orang</option>
-              <option>5 orang atau lebih</option>
-            </select>
-          </label>
-          <button class="btn btn-primary" type="submit">Hantar melalui WhatsApp</button>
-          <p class="form-msg" id="form-msg" role="status"></p>
-        </form>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://wa.me/601111452609?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20website%20or%20software%20project." target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; <span id="tahun"></span> Cinta Glass Hall</p>
+    <p>&copy; <span id="tahun"></span> Digital Studio. Websites, events & software.</p>
   </footer>
 
   <script>
-    // Isi kandungan dari objek MAJLIS
-    document.getElementById("hero-tajuk").textContent = MAJLIS.tajuk;
-    document.getElementById("info-tarikh").textContent = MAJLIS.tarikhPaparan;
-    document.getElementById("info-masa").textContent = MAJLIS.masa;
-    document.getElementById("info-tempat").textContent = MAJLIS.tempat;
-    document.getElementById("info-pakaian").textContent = MAJLIS.pakaian;
-    document.getElementById("lok-tempat").textContent = MAJLIS.tempat;
-    document.getElementById("peta-iframe").src = `https://www.google.com/maps?q=${encodeURIComponent(MAJLIS.tempat)}&output=embed`;
-    document.getElementById("btn-peta").href = MAJLIS.peta;
     document.getElementById("tahun").textContent = new Date().getFullYear();
-
-    // Kiraan detik ke majlis
-    const sasaran = new Date(MAJLIS.tarikh).getTime();
-    const el = { hari: "cd-hari", jam: "cd-jam", minit: "cd-minit", saat: "cd-saat" };
-    function kira() {
-      const baki = sasaran - Date.now();
-      const note = document.getElementById("cd-note");
-      if (isNaN(sasaran)) { note.textContent = ""; return; }
-      if (baki <= 0) {
-        Object.values(el).forEach(id => document.getElementById(id).textContent = "0");
-        note.textContent = "Majlis sedang berlangsung atau telah tamat. Terima kasih!";
-        return;
-      }
-      const hari = Math.floor(baki / 86400000);
-      const jam = Math.floor((baki % 86400000) / 3600000);
-      const minit = Math.floor((baki % 3600000) / 60000);
-      const saat = Math.floor((baki % 60000) / 1000);
-      document.getElementById(el.hari).textContent = hari;
-      document.getElementById(el.jam).textContent = String(jam).padStart(2, "0");
-      document.getElementById(el.minit).textContent = String(minit).padStart(2, "0");
-      document.getElementById(el.saat).textContent = String(saat).padStart(2, "0");
-      note.textContent = `Menuju ke ${MAJLIS.tarikhPaparan}`;
-    }
-    kira();
-    setInterval(kira, 1000);
 
     // 3 animated entrances/warp effects:
     // 1) Scroll reveal
@@ -503,48 +439,6 @@
       item.addEventListener("pointerleave", () => { item.style.transform = ""; });
     });
 
-    // 3) Hero countdown pulse
-    setInterval(() => {
-      const saat = document.getElementById("cd-saat");
-      saat.animate(
-        [{ transform: "scale(1)", color: "var(--gold-2)" }, { transform: "scale(1.12)", color: "#fff" }, { transform: "scale(1)", color: "var(--gold-2)" }],
-        { duration: 260, easing: "ease-out" }
-      );
-    }, 1000);
-
-    // Borang RSVP: simpan melalui API Vercel, kemudian buka WhatsApp
-    document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const payload = {
-        nama: f.get("nama"),
-        telefon: f.get("telefon"),
-        bilangan: f.get("bilangan"),
-        majlis: MAJLIS.tajuk,
-        tarikh: MAJLIS.tarikhPaparan
-      };
-      const teks = `Hai, saya sahkan kehadiran.\n` +
-        `Nama: ${f.get("nama")}\nTelefon: ${f.get("telefon")}\nBilangan: ${f.get("bilangan")}\n` +
-        `Majlis: ${MAJLIS.tajuk} (${MAJLIS.tarikhPaparan})`;
-
-      const submitButton = e.target.querySelector('button[type="submit"]');
-      submitButton.disabled = true;
-      document.getElementById("form-msg").textContent = "Menyimpan RSVP...";
-      try {
-        const response = await fetch("/api/rsvp", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!response.ok) throw new Error("RSVP tidak dapat disimpan");
-        document.getElementById("form-msg").textContent = "RSVP disimpan. Mesej WhatsApp sedang disediakan.";
-      } catch (error) {
-        document.getElementById("form-msg").textContent = "RSVP dicatatkan pada peranti ini, tetapi penyimpanan server gagal.";
-      } finally {
-        submitButton.disabled = false;
-      }
-      window.open(`https://wa.me/?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
-    });
   </script>
   <canvas id="petals" aria-hidden="true"></canvas>
   <script>
