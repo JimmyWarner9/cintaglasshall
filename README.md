@@ -33,3 +33,7 @@ Gambar dimasukkan terus dalam `index.html` sebagai data URI, jadi fail ini boleh
 
 - Folder `media/` dikecualikan melalui `.gitignore`.
 - Kesan kelopak bunga dimatikan secara automatik jika telefon menetapkan "kurangkan pergerakan".
+
+## Deploy ke Vercel
+
+Repositori ini boleh dideploy terus dengan Vercel. `/api/rsvp` menerima dan mengesahkan RSVP, dan boleh menghantar notifikasi opsyenal jika pembolehubah `RSVP_WEBHOOK_URL` ditetapkan.
