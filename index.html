@@ -71,6 +71,37 @@
       font-size: clamp(2.2rem, 8vw, 4.2rem);
       line-height: 1.1;
       max-width: 14ch;
+      animation: hero-rise 900ms cubic-bezier(.2,.75,.25,1) both;
+    }
+    .hero .lead,
+    .countdown,
+    .countdown-note,
+    .hero .btn-row {
+      animation: hero-rise 900ms cubic-bezier(.2,.75,.25,1) both;
+    }
+    .hero .lead { animation-delay: 120ms; }
+    .countdown { animation-delay: 220ms; }
+    .countdown-note { animation-delay: 300ms; }
+    .hero .btn-row { animation-delay: 380ms; }
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translateY(26px); filter: blur(7px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.75,.25,1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .warp-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+    }
+    .warp-card:hover {
+      box-shadow: 0 22px 48px rgba(216,179,106,.12);
     }
     .hero h1 span { color: var(--gold-2); }
     .hero .lead {
@@ -195,6 +226,18 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .hero h1,
+      .hero .lead,
+      .countdown,
+      .countdown-note,
+      .hero .btn-row,
+      .reveal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      #petals { display: none; }
     }
     /* Karya Saya: satu baris, boleh diluncur ke kiri/kanan */
     .works {
@@ -444,15 +487,73 @@
     kira();
     setInterval(kira, 1000);
 
-    // Borang RSVP: hantar mesej ke WhatsApp
-    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+    // 3 animated entrances/warp effects:
+    // 1) Scroll reveal
+    document.querySelectorAll("main > section:not(.hero), .work").forEach((item) => item.classList.add("reveal"));
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+
+    // 2) Pointer warp on cards
+    document.querySelectorAll(".card, .work").forEach((item) => {
+      item.classList.add("warp-card");
+      item.addEventListener("pointermove", (event) => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const rect = item.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        item.style.transform = `perspective(800px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg) scale(1.015)`;
+      });
+      item.addEventListener("pointerleave", () => { item.style.transform = ""; });
+    });
+
+    // 3) Hero countdown pulse
+    setInterval(() => {
+      const saat = document.getElementById("cd-saat");
+      saat.animate(
+        [{ transform: "scale(1)", color: "var(--gold-2)" }, { transform: "scale(1.12)", color: "#fff" }, { transform: "scale(1)", color: "var(--gold-2)" }],
+        { duration: 260, easing: "ease-out" }
+      );
+    }, 1000);
+
+    // Borang RSVP: simpan melalui API Vercel, kemudian buka WhatsApp
+    document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
+      const payload = {
+        nama: f.get("nama"),
+        telefon: f.get("telefon"),
+        bilangan: f.get("bilangan"),
+        majlis: MAJLIS.tajuk,
+        tarikh: MAJLIS.tarikhPaparan
+      };
       const teks = `Hai, saya sahkan kehadiran.\n` +
         `Nama: ${f.get("nama")}\nTelefon: ${f.get("telefon")}\nBilangan: ${f.get("bilangan")}\n` +
         `Majlis: ${MAJLIS.tajuk} (${MAJLIS.tarikhPaparan})`;
+
+      const submitButton = e.target.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      document.getElementById("form-msg").textContent = "Menyimpan RSVP...";
+      try {
+        const response = await fetch("/api/rsvp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error("RSVP tidak dapat disimpan");
+        document.getElementById("form-msg").textContent = "RSVP disimpan. Mesej WhatsApp sedang disediakan.";
+      } catch (error) {
+        document.getElementById("form-msg").textContent = "RSVP dicatatkan pada peranti ini, tetapi penyimpanan server gagal.";
+      } finally {
+        submitButton.disabled = false;
+      }
       window.open(`https://wa.me/?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
-      document.getElementById("form-msg").textContent = "Terima kasih! Mesej WhatsApp telah disediakan.";
     });
   </script>
   <canvas id="petals" aria-hidden="true"></canvas>

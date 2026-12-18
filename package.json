@@ -1,0 +1,8 @@
+{
+  "name": "cinta-glass-hall",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  }
+}
