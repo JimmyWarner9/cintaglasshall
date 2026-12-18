@@ -1,23 +1,45 @@
-# Digital Studio Portfolio
+# Digital Studio
 
-Responsive portfolio landing page for wedding and event digital packages, business websites, AI solutions and custom software engineering. The site is built as a single `index.html` with no front-end dependencies.
+A mobile-friendly portfolio for wedding and event websites, business landing pages, AI-enabled solutions, and custom software engineering.
 
-## Site sections
+## Services
 
-- Service packages for weddings and events, landing pages, AI automation and custom software
-- A gallery of wedding and event work
-- Live project links for `intanglasshall.my` and `pakdindalca.my`
+- **Wedding and event websites** — digital invitations, galleries, venue information, RSVP flows, and WhatsApp sharing
+- **Landing pages and business websites** — responsive pages that introduce a business and make it easy to get in touch
+- **AI and automation** — practical AI features and workflow automation
+- **Custom software** — web applications, dashboards, APIs, and prototypes
+
+## Featured work
+
+- [Intan Glass Hall](https://intanglasshall.my)
+- [Pak Din Dalca](https://pakdindalca.my)
+
+The wedding and event gallery is included on the homepage. Its images are embedded in `index.html`.
+
+## Experience
+
+- Responsive layout with a swipeable portfolio gallery
+- Lightweight animated color background and subtle card effects
+- Original, synthesized ambient music with play/pause and volume controls
+- Respects visitors' reduced-motion settings
 - WhatsApp project inquiries
 
-## Updating the site
+The ambient loop is generated in the browser with the Web Audio API, so it adds no audio download. Visitors must press **Play** before sound starts; it continues while they browse and can be paused or adjusted at any time.
 
-Update copy, project links and the embedded artwork directly in `index.html`. The WhatsApp inquiry links currently point to `+60 11-1145 2609`.
+## Run locally
 
-## Nota
+No frontend dependencies are required. From the project directory, run:
 
-- The artwork images are embedded in `index.html`.
-- Decorative motion is disabled for visitors who prefer reduced motion.
+```sh
+python3 -m http.server 8000
+```
 
-## Deployment
+Then open [http://localhost:8000](http://localhost:8000).
 
-This repository deploys directly to Vercel.
+## Customize
+
+Edit `index.html` to update service descriptions, project links, gallery content, and contact details. The WhatsApp links use the business number `+60 11-1145 2609`.
+
+## Deploy
+
+The project deploys directly to Vercel. Connect this repository to a Vercel project and deploy the `main` branch.

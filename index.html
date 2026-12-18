@@ -28,6 +28,29 @@
     }
     img { max-width: 100%; display: block; }
     a { color: inherit; }
+    .ambient-background {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden;
+      pointer-events: none; contain: strict;
+    }
+    .ambient-background span {
+      position: absolute; width: min(58vw, 680px); aspect-ratio: 1;
+      border-radius: 50%; filter: blur(100px); opacity: 0.2;
+      animation: ambient-drift 24s ease-in-out infinite alternate;
+    }
+    .ambient-background span:nth-child(1) {
+      top: -25%; left: -18%; background: #d946ef;
+    }
+    .ambient-background span:nth-child(2) {
+      top: 28%; right: -24%; background: #06b6d4; animation-delay: -8s;
+    }
+    .ambient-background span:nth-child(3) {
+      bottom: -34%; left: 24%; background: #f59e0b; animation-delay: -15s;
+    }
+    @keyframes ambient-drift {
+      from { transform: translate3d(-4%, -3%, 0) scale(0.9); }
+      to { transform: translate3d(8%, 7%, 0) scale(1.12); }
+    }
+    main, footer { position: relative; z-index: 1; }
 
     /* Navigasi */
     .nav {
@@ -53,7 +76,7 @@
       padding: 60px 22px 72px;
       background:
         radial-gradient(circle at 50% 0%, rgba(216,179,106,0.18), transparent 60%),
-        linear-gradient(180deg, var(--bg-2), var(--bg));
+        linear-gradient(180deg, rgba(23,30,46,0.78), rgba(15,20,32,0.64));
       overflow: hidden;
     }
     .hero::before {
@@ -130,7 +153,7 @@
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--gold); color: #1a1407; }
-    .btn-primary:hover { background: var(--gold-2); }
+    .btn-primary:hover { background: var(--gold-2); box-shadow: 0 12px 30px rgba(216,179,106,0.22); }
     .btn-ghost { border: 1px solid var(--gold); color: var(--gold); }
     .btn-ghost:hover { background: rgba(216,179,106,0.1); }
 
@@ -237,6 +260,7 @@
         transition: none;
       }
       #petals { display: none; }
+      .ambient-background span { animation: none; }
     }
     /* Karya Saya: satu baris, boleh diluncur ke kiri/kanan */
     .works {
@@ -262,6 +286,30 @@
       margin-top: 12px; color: var(--gold); font-weight: 600; text-decoration: none;
     }
     .project-card a:hover { color: var(--gold-2); }
+    .music-player {
+      position: fixed; right: 20px; bottom: 20px; z-index: 20;
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 18px;
+      width: min(340px, calc(100vw - 32px)); padding: 14px 16px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(15, 20, 32, 0.86); backdrop-filter: blur(16px);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
+    }
+    .music-player-title { color: var(--ink); font-weight: 650; font-size: 0.92rem; }
+    .music-player-status { color: var(--muted); font-size: 0.78rem; }
+    .music-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 10px 14px; color: var(--ink); background: var(--card);
+      font: inherit; font-size: 0.85rem; font-weight: 650; cursor: pointer;
+    }
+    .music-toggle:hover, .music-toggle:focus-visible {
+      border-color: var(--gold-2); outline: none; box-shadow: 0 0 0 3px rgba(216,179,106,0.18);
+    }
+    .music-volume {
+      grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr;
+      align-items: center; gap: 12px; color: var(--muted); font-size: 0.75rem;
+    }
+    .music-volume input { width: 100%; accent-color: var(--gold); }
     @media (min-width: 960px) {
       .works > .work { flex-basis: 260px; }
     }
@@ -270,6 +318,9 @@
   </style>
 </head>
 <body>
+  <div class="ambient-background" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
 
   <header class="nav">
     <a class="brand" href="#home">Digital Studio</a>
@@ -410,6 +461,21 @@
     <p>&copy; <span id="tahun"></span> Digital Studio. Websites, events & software.</p>
   </footer>
 
+  <aside class="music-player" aria-label="Background music controls">
+    <div>
+      <p class="music-player-title">Original ambient loop</p>
+      <p class="music-player-status" id="music-status" aria-live="polite">Music is off</p>
+    </div>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+      <span aria-hidden="true">♪</span>
+      <span id="music-toggle-label">Play</span>
+    </button>
+    <label class="music-volume" for="music-volume">
+      <span>Volume</span>
+      <input id="music-volume" type="range" min="0" max="100" value="28" aria-label="Music volume" />
+    </label>
+  </aside>
+
   <script>
     document.getElementById("tahun").textContent = new Date().getFullYear();
 
@@ -438,6 +504,109 @@
       });
       item.addEventListener("pointerleave", () => { item.style.transform = ""; });
     });
+
+    // Generate a soft original ambient loop with Web Audio; playback starts only after a visitor taps Play.
+    const musicToggle = document.getElementById("music-toggle");
+    const musicToggleLabel = document.getElementById("music-toggle-label");
+    const musicStatus = document.getElementById("music-status");
+    const musicVolume = document.getElementById("music-volume");
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const chords = [
+      [130.81, 164.81, 196.00, 246.94],
+      [110.00, 130.81, 164.81, 196.00],
+      [87.31, 110.00, 130.81, 164.81],
+      [98.00, 123.47, 146.83, 196.00]
+    ];
+    const melody = [0, 2, 1, 2, 3, 2, 1, 2];
+    const beatLength = 60 / 72;
+    let audioContext;
+    let masterGain;
+    let musicScheduler;
+    let nextNoteTime = 0;
+    let musicStep = 0;
+    let musicPlaying = false;
+
+    function playTone(frequency, startTime, duration, level, type) {
+      const oscillator = audioContext.createOscillator();
+      const envelope = audioContext.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+      envelope.gain.setValueAtTime(0.0001, startTime);
+      envelope.gain.linearRampToValueAtTime(level, startTime + 0.12);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      oscillator.connect(envelope);
+      envelope.connect(masterGain);
+      oscillator.start(startTime);
+      oscillator.stop(startTime + duration + 0.04);
+    }
+
+    function scheduleAmbientNotes() {
+      if (nextNoteTime < audioContext.currentTime) {
+        nextNoteTime = audioContext.currentTime + 0.05;
+      }
+      while (nextNoteTime < audioContext.currentTime + 0.3) {
+        const bar = Math.floor(musicStep / 8) % chords.length;
+        const stepInBar = musicStep % 8;
+        const chord = chords[bar];
+        if (stepInBar === 0) {
+          chord.forEach((frequency, index) => {
+            playTone(frequency, nextNoteTime, beatLength * 3.7, index === 0 ? 0.035 : 0.022, "sine");
+          });
+        }
+        const note = chord[melody[stepInBar]] * 2;
+        playTone(note, nextNoteTime, beatLength * 0.72, 0.035, "triangle");
+        musicStep = (musicStep + 1) % (chords.length * melody.length);
+        nextNoteTime += beatLength / 2;
+      }
+    }
+
+    function setMusicVolume() {
+      if (masterGain && musicPlaying) {
+        masterGain.gain.setTargetAtTime(Number(musicVolume.value) / 100 * 0.22, audioContext.currentTime, 0.08);
+      }
+    }
+
+    async function toggleMusic() {
+      if (musicPlaying) {
+        clearInterval(musicScheduler);
+        musicScheduler = null;
+        musicPlaying = false;
+        masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.12);
+        musicStatus.textContent = "Music is off";
+        musicToggleLabel.textContent = "Play";
+        musicToggle.setAttribute("aria-pressed", "false");
+        return;
+      }
+
+      if (!AudioContextClass) {
+        musicStatus.textContent = "Background audio is not supported in this browser";
+        return;
+      }
+
+      try {
+        if (!audioContext) {
+          audioContext = new AudioContextClass();
+          masterGain = audioContext.createGain();
+          masterGain.gain.value = 0;
+          masterGain.connect(audioContext.destination);
+        }
+        await audioContext.resume();
+        musicPlaying = true;
+        nextNoteTime = audioContext.currentTime + 0.05;
+        masterGain.gain.setTargetAtTime(Number(musicVolume.value) / 100 * 0.22, audioContext.currentTime, 0.2);
+        scheduleAmbientNotes();
+        musicScheduler = setInterval(scheduleAmbientNotes, 100);
+        musicStatus.textContent = "Playing softly while you browse";
+        musicToggleLabel.textContent = "Pause";
+        musicToggle.setAttribute("aria-pressed", "true");
+      } catch (error) {
+        musicStatus.textContent = "Could not start audio. Please try again.";
+        console.error("Background audio failed to start:", error);
+      }
+    }
+
+    musicToggle.addEventListener("click", toggleMusic);
+    musicVolume.addEventListener("input", setMusicVolume);
 
   </script>
   <canvas id="petals" aria-hidden="true"></canvas>
