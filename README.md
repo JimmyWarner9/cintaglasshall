@@ -27,7 +27,7 @@ const MAJLIS = {
 };
 ```
 
-Gambar dimasukkan terus dalam `index.html` sebagai data URI, jadi fail ini boleh dikongsi sebagai satu fail sahaja. Video **tidak** dimasukkan kerana saiznya besar. Ia perlu dimuat naik ke tempat lain dan pautannya ditukar dalam HTML.
+Gambar dimasukkan terus dalam `index.html` sebagai data URI, jadi fail ini boleh dikongsi sebagai satu fail sahaja.
 
 ## Nota
 
