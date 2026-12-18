@@ -472,7 +472,7 @@
     </button>
     <label class="music-volume" for="music-volume">
       <span>Volume</span>
-      <input id="music-volume" type="range" min="0" max="100" value="28" aria-label="Music volume" />
+      <input id="music-volume" type="range" min="0" max="100" value="70" aria-label="Music volume" />
     </label>
   </aside>
 
@@ -550,11 +550,11 @@
         const chord = chords[bar];
         if (stepInBar === 0) {
           chord.forEach((frequency, index) => {
-            playTone(frequency, nextNoteTime, beatLength * 3.7, index === 0 ? 0.035 : 0.022, "sine");
+            playTone(frequency, nextNoteTime, beatLength * 3.7, index === 0 ? 0.08 : 0.06, "sine");
           });
         }
         const note = chord[melody[stepInBar]] * 2;
-        playTone(note, nextNoteTime, beatLength * 0.72, 0.035, "triangle");
+        playTone(note, nextNoteTime, beatLength * 0.72, 0.14, "triangle");
         musicStep = (musicStep + 1) % (chords.length * melody.length);
         nextNoteTime += beatLength / 2;
       }
@@ -562,7 +562,7 @@
 
     function setMusicVolume() {
       if (masterGain && musicPlaying) {
-        masterGain.gain.setTargetAtTime(Number(musicVolume.value) / 100 * 0.22, audioContext.currentTime, 0.08);
+        masterGain.gain.setTargetAtTime(Number(musicVolume.value) / 100 * 0.9, audioContext.currentTime, 0.08);
       }
     }
 
@@ -593,7 +593,7 @@
         await audioContext.resume();
         musicPlaying = true;
         nextNoteTime = audioContext.currentTime + 0.05;
-        masterGain.gain.setTargetAtTime(Number(musicVolume.value) / 100 * 0.22, audioContext.currentTime, 0.2);
+        masterGain.gain.setTargetAtTime(Number(musicVolume.value) / 100 * 0.9, audioContext.currentTime, 0.2);
         scheduleAmbientNotes();
         musicScheduler = setInterval(scheduleAmbientNotes, 100);
         musicStatus.textContent = "Playing softly while you browse";
