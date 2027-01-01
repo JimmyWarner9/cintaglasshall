@@ -22,13 +22,15 @@ module.exports = async function handler(request, response) {
 
   const body = request.body || {};
   const nama = String(body.nama || "").trim();
-  const telefon = String(body.telefon || "").trim();
+  const telefon = typeof body.telefon === "string" || Number.isSafeInteger(body.telefon)
+    ? String(body.telefon).trim() : "";
   const bilangan = String(body.bilangan || "").trim();
 
   if (nama.length < 2 || nama.length > 100) {
     return json(response, 400, { error: "Nama tidak sah" });
   }
-  if (!/^[0-9+\-\s()]{8,20}$/.test(telefon)) {
+  if (telefon.length > 20 || !/^\+?[0-9 ()-]+$/.test(telefon) ||
+      telefon.replace(/\D/g, "").length < 8) {
     return json(response, 400, { error: "Nombor WhatsApp tidak sah" });
   }
   if (!bilangan) {
