@@ -57,6 +57,8 @@ module.exports = async function handler(request, response) {
     try {
       await fetch(webhook, {
         method: "POST",
+        // Leave time to acknowledge the RSVP even if the host service stalls.
+        signal: AbortSignal.timeout(3000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           text: `RSVP baharu\nNama: ${record.nama}\nTelefon: ${record.telefon}\nBilangan: ${record.bilangan}\nMajlis: ${record.majlis}`

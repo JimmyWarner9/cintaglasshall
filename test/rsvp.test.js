@@ -38,3 +38,26 @@ test("validate WhatsApp digits before notifying the host", async t => {
   }
   assert.equal(send.mock.callCount(), 4);
 });
+
+test("a stalled optional notification cannot hold up a saved RSVP", async t => {
+  const original = process.env.RSVP_WEBHOOK_URL;
+  t.after(() => {
+    if (original === undefined) delete process.env.RSVP_WEBHOOK_URL;
+    else process.env.RSVP_WEBHOOK_URL = original;
+  });
+  process.env.RSVP_WEBHOOK_URL = "https://example.invalid/notify";
+  const controller = new AbortController();
+  const timeout = t.mock.method(AbortSignal, "timeout", () => controller.signal);
+  const send = t.mock.method(globalThis, "fetch", async (_, options) => {
+    if (options.signal) {
+      controller.abort();
+      options.signal.throwIfAborted();
+    }
+  });
+  const res = await submit("0123456789");
+  assert.equal(send.mock.callCount(), 1);
+  assert.equal(timeout.mock.callCount(), 1);
+  assert.equal(send.mock.calls[0].arguments[1].signal, controller.signal);
+  assert.equal(res.code, 201);
+  assert.equal(res.data.saved, true);
+});
